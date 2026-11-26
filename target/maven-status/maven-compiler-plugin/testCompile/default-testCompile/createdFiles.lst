@@ -1,0 +1,3 @@
+com\manacommunity\api\unit\sports\SportsSeederSafetyGuardTest.class
+com\manacommunity\api\sports\SportsTournamentLifecycleSeederLocalTest.class
+com\manacommunity\api\unit\service\ModuleAdminAndUserRoleSeederTest.class
