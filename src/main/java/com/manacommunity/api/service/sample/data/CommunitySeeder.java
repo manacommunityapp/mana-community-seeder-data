@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class CommunitySeeder {
 

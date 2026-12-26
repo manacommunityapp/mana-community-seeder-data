@@ -34,11 +34,18 @@ public class SecurityConfig {
         return email -> {
             AppUser user = userRepository.findByEmail(email)
                     .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
+            List<SimpleGrantedAuthority> authorities = java.util.Arrays.stream(
+                            (user.getRole() != null ? user.getRole() : "USER").split(","))
+                    .map(String::trim)
+                    .filter(r -> !r.isEmpty())
+                    .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)
+                    .map(SimpleGrantedAuthority::new)
+                    .toList();
             return new UserPrincipal(
                     user.getId(),
                     user.getEmail(),
                     user.getPasswordHash(),
-                    List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole())),
+                    authorities,
                     user
             );
         };

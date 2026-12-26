@@ -21,7 +21,7 @@ import static com.manacommunity.api.constants.PermissionConstants.MEMBER_PERMISS
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class RolePermissionDataSeeder {
 

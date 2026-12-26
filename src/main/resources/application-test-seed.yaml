@@ -1,0 +1,22 @@
+# Dedicated safe profile for seeding and verifying test data against mana_test
+# Usage:
+#   ./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=test-seed
+#   INSERT_SAMPLE_DATA=true ./mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=test-seed
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:mana_test}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:none}
+    show-sql: false
+
+server:
+  port: ${SERVER_PORT:8111}
+
+app:
+  insert-sample-data: ${INSERT_SAMPLE_DATA:false}
+  insert-sports-sample-data: ${INSERT_SPORTS_SAMPLE_DATA:false}
+  seed:
+    ignore-registration-guard: ${IGNORE_REGISTRATION_GUARD:false}

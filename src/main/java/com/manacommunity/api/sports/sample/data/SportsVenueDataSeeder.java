@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Slf4j
 @Service
-@org.springframework.context.annotation.Profile({"local", "test"})
+@org.springframework.context.annotation.Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class SportsVenueDataSeeder {
 

@@ -25,7 +25,7 @@ import java.util.Set;
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class SampleDataService implements ApplicationRunner {
 
@@ -59,10 +59,38 @@ public class SampleDataService implements ApplicationRunner {
         return environment != null && Boolean.TRUE.equals(environment.getProperty("app.seed.ignore-registration-guard", Boolean.class, false));
     }
 
+    private boolean isAutoSeedProfileAllowed() {
+        if (environment == null) return false;
+        List<String> profiles = Arrays.asList(environment.getActiveProfiles());
+        return !profiles.contains("prod") && (profiles.contains("local") || profiles.contains("test-seed"));
+    }
+
+    private void synchronizeSequences() {
+        List<String[]> seqTables = List.of(
+                new String[]{"manacommunity.community_id_seq", "manacommunity.community"},
+                new String[]{"manacommunity.roles_id_seq", "manacommunity.roles"},
+                new String[]{"manacommunity.app_user_id_seq", "manacommunity.app_user"},
+                new String[]{"manacommunity.sports_venue_id_seq", "manacommunity.sports_venue"},
+                new String[]{"manacommunity.sports_event_id_seq", "manacommunity.sports_event"},
+                new String[]{"manacommunity.sports_tournament_id_seq", "manacommunity.sports_tournament"},
+                new String[]{"manacommunity.sports_event_registration_id_seq", "manacommunity.sports_event_registration"}
+        );
+        for (String[] pair : seqTables) {
+            try {
+                entityManager.createNativeQuery(
+                        "SELECT setval('" + pair[0] + "', GREATEST((SELECT COALESCE(MAX(id), 0) + 1 FROM " + pair[1] + "), 1), false)"
+                ).getSingleResult();
+            } catch (Exception e) {
+                log.warn("Could not synchronize sequence {}: {}", pair[0], e.getMessage());
+            }
+        }
+        log.info("✓ Core table sequences synchronized successfully.");
+    }
+
     @Override
     public void run(ApplicationArguments args) {
-        if (environment == null || !Arrays.asList(environment.getActiveProfiles()).contains("local")) {
-            log.warn("Safety guard: Auto-running SampleDataService is restricted strictly to 'local' profile. Skipping startup seeding.");
+        if (!isAutoSeedProfileAllowed()) {
+            log.warn("Safety guard: Auto-running SampleDataService is restricted strictly to 'local' or 'test-seed' profiles. Skipping startup seeding.");
             return;
         }
 
@@ -73,16 +101,7 @@ public class SampleDataService implements ApplicationRunner {
             return;
         }
 
-        try {
-            entityManager.createNativeQuery("SELECT setval('manacommunity.roles_id_seq', (SELECT COALESCE(MAX(id), 0) + 1 FROM manacommunity.roles), false)").getSingleResult();
-            entityManager.createNativeQuery("SELECT setval('manacommunity.app_user_id_seq', (SELECT COALESCE(MAX(id), 0) + 1 FROM manacommunity.app_user), false)").getSingleResult();
-            entityManager.createNativeQuery("SELECT setval('manacommunity.sports_event_id_seq', (SELECT COALESCE(MAX(id), 0) + 1 FROM manacommunity.sports_event), false)").getSingleResult();
-            entityManager.createNativeQuery("SELECT setval('manacommunity.sports_tournament_id_seq', (SELECT COALESCE(MAX(id), 0) + 1 FROM manacommunity.sports_tournament), false)").getSingleResult();
-            entityManager.createNativeQuery("SELECT setval('manacommunity.sports_event_registration_id_seq', (SELECT COALESCE(MAX(id), 0) + 1 FROM manacommunity.sports_event_registration), false)").getSingleResult();
-            log.info("✓ Core table sequences (roles, app_user, sports_event, sports_tournament, registrations) synchronized successfully.");
-        } catch (Exception e) {
-            log.warn("Could not synchronize core sequences on startup: {}", e.getMessage());
-        }
+        synchronizeSequences();
 
         long userCount = userRepo.count();
         log.info("Current AppUser count in database: {}", userCount);
@@ -118,10 +137,9 @@ public class SampleDataService implements ApplicationRunner {
                     general.getId(),
                     Set.of(ModuleConstants.MODULE_COMMUNITY_FEED, ModuleConstants.MODULE_ADMIN_HUB));
 
+            communitySeeder.seed();
             sportsMetaSeeder.defaultSeed();
             playerCategorySeeder.defaultSeed();
-
-            communitySeeder.seed();
             emailTemplateFeeder.seed();
 
             return "Default data successfully seeded using Java repositories!";
@@ -152,13 +170,21 @@ public class SampleDataService implements ApplicationRunner {
             // Execute modular seeders in strict dependency order
             // ════════════════════════════════════════════════════════════════════
 
+            // Layer 0 — ensure idempotent baseline prerequisites exist
+            communitySeeder.defaultSeed();
+            rolePermissionSeeder.defaultSeed();
+            userSeeder.defaultSeed();
+            communitySeeder.seed();
+            sportsMetaSeeder.defaultSeed();
+
             // Layer 1 — users, permissions, base categories
             userSeeder.seed();
             rolePermissionSeeder.seedUserPermissions();
             playerCategorySeeder.seed();
 
-            // Layer 2 — venues and community setup
+            // Layer 2 — venues, inventory, and community setup
             venueSeeder.seed();
+            inventorySeeder.seed();
             Community le = communitySeeder.getLeCommunity();
             defaultCommunityModuleDataService.seedModulesForCommunity(
                     le.getId(),

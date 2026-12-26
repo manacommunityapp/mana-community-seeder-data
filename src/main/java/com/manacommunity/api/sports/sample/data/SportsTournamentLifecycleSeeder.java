@@ -26,7 +26,7 @@ import java.util.List;
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class SportsTournamentLifecycleSeeder {
 

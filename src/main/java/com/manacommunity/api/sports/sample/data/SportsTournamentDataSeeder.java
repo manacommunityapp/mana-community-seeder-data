@@ -19,7 +19,7 @@ import java.util.ArrayList;
  */
 @Slf4j
 @Service
-@org.springframework.context.annotation.Profile({"local", "test"})
+@org.springframework.context.annotation.Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class SportsTournamentDataSeeder {
 

@@ -1,6 +1,7 @@
 package com.manacommunity.api.controller;
 
 import com.manacommunity.api.service.sample.SampleDataService;
+import com.manacommunity.api.service.sample.SqlSeedService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -22,6 +23,7 @@ import java.util.Map;
 public class SampleDataController {
 
     private final SampleDataService sampleDataService;
+    private final SqlSeedService sqlSeedService;
 
     @Operation(
             summary = "Feed Sports Data",
@@ -98,6 +100,48 @@ public class SampleDataController {
     public ResponseEntity<Map<String, Object>> seedDefaultData() {
         String message = sampleDataService.executeDefaultDataSql();
         return ResponseEntity.ok(Map.of("message", message, "status", "SUCCESS"));
+    }
+
+    @Operation(
+            summary = "Load Reference / Master SQL Data",
+            description = "Loads the 40 idempotent reference/master tables from db/reference/01_reference_data.sql."
+    )
+    @PostMapping("/reference")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<Map<String, Object>> seedReferenceData() {
+        Map<String, Object> result = sqlSeedService.loadReferenceData();
+        if ("ERROR".equals(result.get("status"))) {
+            return ResponseEntity.badRequest().body(result);
+        }
+        return ResponseEntity.ok(result);
+    }
+
+    @Operation(
+            summary = "Load All Domain Scenario SQL Fixtures",
+            description = "Executes all idempotent scenario scripts under db/scenarios/*.sql across all 8 schemas."
+    )
+    @PostMapping("/scenarios")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<Map<String, Object>> seedAllScenarios() {
+        Map<String, Object> result = sqlSeedService.loadAllScenarios();
+        if ("ERROR".equals(result.get("status"))) {
+            return ResponseEntity.badRequest().body(result);
+        }
+        return ResponseEntity.ok(result);
+    }
+
+    @Operation(
+            summary = "Load Single Domain Scenario SQL Fixture",
+            description = "Executes one scenario script by name (e.g. 03_hr_workforce or 03_hr_workforce.sql)."
+    )
+    @PostMapping("/scenarios/{name}")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<Map<String, Object>> seedScenario(@PathVariable String name) {
+        Map<String, Object> result = sqlSeedService.loadScenario(name);
+        if ("ERROR".equals(result.get("status"))) {
+            return ResponseEntity.badRequest().body(result);
+        }
+        return ResponseEntity.ok(result);
     }
 
     @Operation(

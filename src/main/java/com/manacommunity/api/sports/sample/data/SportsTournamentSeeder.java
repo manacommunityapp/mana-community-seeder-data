@@ -26,7 +26,7 @@ import java.util.List;
  * SportsTournamentSeeder — Seeds the parent tournament: 'LE Emperians Sports fest 2K26'
  * extracted from the production dump, and links all 45 sub-events.
  */
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -48,8 +48,9 @@ public class SportsTournamentSeeder {
 
     @Transactional
     public void seed() {
-        if (environment == null || !java.util.Arrays.asList(environment.getActiveProfiles()).contains("local")) {
-            log.warn("Safety guard: SportsTournamentSeeder cannot run outside 'local' profile. Aborting.");
+        java.util.List<String> profiles = environment != null ? java.util.Arrays.asList(environment.getActiveProfiles()) : java.util.List.of();
+        if (profiles.contains("prod") || (!profiles.contains("local") && !profiles.contains("test-seed"))) {
+            log.warn("Safety guard: SportsTournamentSeeder cannot run outside 'local' or 'test-seed' profiles. Aborting.");
             return;
         }
 

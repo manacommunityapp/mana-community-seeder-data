@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class UserSeeder {
 
@@ -158,12 +158,14 @@ public class UserSeeder {
     }
 
     public AppUser getSandeep() {
-        return userRepo.findByEmail("sandeep@gmail.com")
+        return userRepo.findByEmail("sandeep60.kamarapu@gmail.com")
+                .or(() -> userRepo.findByEmail("sandeep@gmail.com"))
                 .orElseThrow(() -> new IllegalStateException("sandeep has not been seeded yet."));
     }
 
     public AppUser getSunil() {
         return userRepo.findByEmail("kskreddy1989@gmail.com")
+                .or(() -> userRepo.findByEmail("sunil@gmail.com"))
                 .orElseThrow(() -> new IllegalStateException("sunil has not been seeded yet."));
     }
 

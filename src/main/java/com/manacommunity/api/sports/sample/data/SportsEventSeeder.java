@@ -24,7 +24,7 @@ import java.util.*;
  */
 @Slf4j
 @Service
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @RequiredArgsConstructor
 public class SportsEventSeeder {
 
@@ -53,8 +53,9 @@ public class SportsEventSeeder {
 
     @Transactional
     public void seed() {
-        if (environment == null || !java.util.Arrays.asList(environment.getActiveProfiles()).contains("local")) {
-            log.warn("Safety guard: SportsEventSeeder cannot run outside 'local' profile. Aborting.");
+        java.util.List<String> profiles = environment != null ? java.util.Arrays.asList(environment.getActiveProfiles()) : java.util.List.of();
+        if (profiles.contains("prod") || (!profiles.contains("local") && !profiles.contains("test-seed"))) {
+            log.warn("Safety guard: SportsEventSeeder cannot run outside 'local' or 'test-seed' profiles. Aborting.");
             return;
         }
 
@@ -70,9 +71,9 @@ public class SportsEventSeeder {
         Community leCommunity = communitySeeder.getLeCommunity();
         AppUser sunil = userSeeder.getSunil();
 
-        // #2: Badminton â€” U12 - Boys
+        // #2: Badminton — U12 - Boys
         seedEvent(
-            "Badminton â€” U12 - Boys",
+            "Badminton — U12 - Boys",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -86,9 +87,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #3: Badminton â€” U12 - Girls-Singles
+        // #3: Badminton — U12 - Girls-Singles
         seedEvent(
-            "Badminton â€” U12 - Girls-Singles",
+            "Badminton — U12 - Girls-Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -102,9 +103,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 1),
             true, true, true, false, false
         );
-        // #6: Badminton â€” Mens
+        // #6: Badminton — Mens
         seedEvent(
-            "Badminton â€” Mens",
+            "Badminton — Mens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -118,9 +119,9 @@ public class SportsEventSeeder {
             LocalDate.of(1987, 1, 1),
             true, true, true, false, false
         );
-        // #7: Badminton â€” Womens
+        // #7: Badminton — Womens
         seedEvent(
-            "Badminton â€” Womens",
+            "Badminton — Womens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -134,9 +135,9 @@ public class SportsEventSeeder {
             LocalDate.of(1987, 1, 1),
             true, true, true, false, false
         );
-        // #8: Badminton â€” Senior Mens
+        // #8: Badminton — Senior Mens
         seedEvent(
-            "Badminton â€” Senior Mens",
+            "Badminton — Senior Mens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -150,9 +151,9 @@ public class SportsEventSeeder {
             LocalDate.of(1976, 1, 1),
             true, true, true, false, false
         );
-        // #9: Badminton â€” Senior Womens
+        // #9: Badminton — Senior Womens
         seedEvent(
-            "Badminton â€” Senior Womens",
+            "Badminton — Senior Womens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -166,9 +167,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #12: Badminton â€” U19 - Boys
+        // #12: Badminton — U19 - Boys
         seedEvent(
-            "Badminton â€” U19 - Boys",
+            "Badminton — U19 - Boys",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -182,9 +183,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #13: Badminton â€” U19 - Girls-Doubles
+        // #13: Badminton — U19 - Girls-Doubles
         seedEvent(
-            "Badminton â€” U19 - Girls-Doubles",
+            "Badminton — U19 - Girls-Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -198,9 +199,9 @@ public class SportsEventSeeder {
             LocalDate.of(2007, 1, 1),
             true, true, true, false, false
         );
-        // #15: Badminton â€” Womens
+        // #15: Badminton — Womens
         seedEvent(
-            "Badminton â€” Womens",
+            "Badminton — Womens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -214,9 +215,9 @@ public class SportsEventSeeder {
             LocalDate.of(1987, 1, 1),
             true, true, true, false, false
         );
-        // #17: Table Tennis â€” U12 -  Girls
+        // #17: Table Tennis — U12 -  Girls
         seedEvent(
-            "Table Tennis â€” U12 -  Girls",
+            "Table Tennis — U12 -  Girls",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -230,9 +231,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #18: Table Tennis â€” U19 - Boys
+        // #18: Table Tennis — U19 - Boys
         seedEvent(
-            "Table Tennis â€” U19 - Boys",
+            "Table Tennis — U19 - Boys",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -246,9 +247,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #19: Table Tennis â€” U19 - Girls
+        // #19: Table Tennis — U19 - Girls
         seedEvent(
-            "Table Tennis â€” U19 - Girls",
+            "Table Tennis — U19 - Girls",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -262,9 +263,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #20: Table Tennis â€” Mens
+        // #20: Table Tennis — Mens
         seedEvent(
-            "Table Tennis â€” Mens",
+            "Table Tennis — Mens",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -278,9 +279,9 @@ public class SportsEventSeeder {
             LocalDate.of(1926, 1, 25),
             true, true, true, false, false
         );
-        // #21: Table Tennis â€” Womens
+        // #21: Table Tennis — Womens
         seedEvent(
-            "Table Tennis â€” Womens",
+            "Table Tennis — Womens",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -294,9 +295,9 @@ public class SportsEventSeeder {
             LocalDate.of(1976, 1, 1),
             true, true, true, false, false
         );
-        // #22: Table Tennis â€” U12 - Boys
+        // #22: Table Tennis — U12 - Boys
         seedEvent(
-            "Table Tennis â€” U12 - Boys",
+            "Table Tennis — U12 - Boys",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -310,9 +311,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #23: Table Tennis â€” U12 - Girls
+        // #23: Table Tennis — U12 - Girls
         seedEvent(
-            "Table Tennis â€” U12 - Girls",
+            "Table Tennis — U12 - Girls",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -326,9 +327,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #25: Table Tennis â€” U19 - Girls
+        // #25: Table Tennis — U19 - Girls
         seedEvent(
-            "Table Tennis â€” U19 - Girls",
+            "Table Tennis — U19 - Girls",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -342,9 +343,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #26: Table Tennis â€” Mens
+        // #26: Table Tennis — Mens
         seedEvent(
-            "Table Tennis â€” Mens",
+            "Table Tennis — Mens",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -358,9 +359,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #27: Table Tennis â€” Womens
+        // #27: Table Tennis — Womens
         seedEvent(
-            "Table Tennis â€” Womens",
+            "Table Tennis — Womens",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -374,9 +375,9 @@ public class SportsEventSeeder {
             LocalDate.of(1976, 1, 1),
             true, true, true, false, false
         );
-        // #28: Chess â€” U15 - Boys
+        // #28: Chess — U15 - Boys
         seedEvent(
-            "Chess â€” U15 - Boys",
+            "Chess — U15 - Boys",
             "Chess",
             venueSeeder.getVenueByName("Function Hall"),
             sunil,
@@ -390,9 +391,9 @@ public class SportsEventSeeder {
             LocalDate.of(2012, 1, 1),
             true, true, true, false, false
         );
-        // #29: Chess â€” U15 - Girls
+        // #29: Chess — U15 - Girls
         seedEvent(
-            "Chess â€” U15 - Girls",
+            "Chess — U15 - Girls",
             "Chess",
             venueSeeder.getVenueByName("Function Hall"),
             sunil,
@@ -406,9 +407,9 @@ public class SportsEventSeeder {
             LocalDate.of(2011, 1, 1),
             true, true, true, false, false
         );
-        // #31: Chess â€” Womens
+        // #31: Chess — Womens
         seedEvent(
-            "Chess â€” Womens",
+            "Chess — Womens",
             "Chess",
             venueSeeder.getVenueByName("Function Hall"),
             sunil,
@@ -422,9 +423,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #32: Carrom â€” U15 - Boys
+        // #32: Carrom — U15 - Boys
         seedEvent(
-            "Carrom â€” U15 - Boys",
+            "Carrom — U15 - Boys",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -438,9 +439,9 @@ public class SportsEventSeeder {
             LocalDate.of(2012, 1, 1),
             true, true, true, false, false
         );
-        // #33: Carrom â€” U15 - Girls
+        // #33: Carrom — U15 - Girls
         seedEvent(
-            "Carrom â€” U15 - Girls",
+            "Carrom — U15 - Girls",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -454,9 +455,9 @@ public class SportsEventSeeder {
             LocalDate.of(2011, 1, 1),
             true, true, true, false, false
         );
-        // #34: Carrom â€” Mens
+        // #34: Carrom — Mens
         seedEvent(
-            "Carrom â€” Mens",
+            "Carrom — Mens",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -470,9 +471,9 @@ public class SportsEventSeeder {
             LocalDate.of(1946, 1, 1),
             true, true, true, false, false
         );
-        // #35: Carrom â€” Womens
+        // #35: Carrom — Womens
         seedEvent(
-            "Carrom â€” Womens",
+            "Carrom — Womens",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -486,9 +487,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #36: Carrom â€” U15 - Boys
+        // #36: Carrom — U15 - Boys
         seedEvent(
-            "Carrom â€” U15 - Boys",
+            "Carrom — U15 - Boys",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -502,9 +503,9 @@ public class SportsEventSeeder {
             LocalDate.of(2012, 1, 1),
             true, true, true, false, false
         );
-        // #37: Carrom â€” U15 - Girls
+        // #37: Carrom — U15 - Girls
         seedEvent(
-            "Carrom â€” U15 - Girls",
+            "Carrom — U15 - Girls",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -518,9 +519,9 @@ public class SportsEventSeeder {
             LocalDate.of(2011, 1, 1),
             true, true, true, false, false
         );
-        // #38: Carrom â€” Mens
+        // #38: Carrom — Mens
         seedEvent(
-            "Carrom â€” Mens",
+            "Carrom — Mens",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -534,9 +535,9 @@ public class SportsEventSeeder {
             LocalDate.of(1946, 1, 1),
             true, true, true, false, false
         );
-        // #39: Carrom â€” Womens
+        // #39: Carrom — Womens
         seedEvent(
-            "Carrom â€” Womens",
+            "Carrom — Womens",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -550,9 +551,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #40: Volleyball â€” Mens
+        // #40: Volleyball — Mens
         seedEvent(
-            "Volleyball â€” Mens",
+            "Volleyball — Mens",
             "Volleyball",
             null,
             sunil,
@@ -566,9 +567,9 @@ public class SportsEventSeeder {
             LocalDate.of(1946, 1, 1),
             true, true, true, false, false
         );
-        // #41: Badminton â€” U19 - Boys
+        // #41: Badminton — U19 - Boys
         seedEvent(
-            "Badminton â€” U19 - Boys",
+            "Badminton — U19 - Boys",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -582,9 +583,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #42: Badminton â€” U19 - Girls
+        // #42: Badminton — U19 - Girls
         seedEvent(
-            "Badminton â€” U19 - Girls",
+            "Badminton — U19 - Girls",
             "Badminton",
             null,
             sunil,
@@ -598,9 +599,9 @@ public class SportsEventSeeder {
             LocalDate.of(2007, 1, 1),
             true, true, true, false, false
         );
-        // #43: Badminton â€” U12 - Boys
+        // #43: Badminton — U12 - Boys
         seedEvent(
-            "Badminton â€” U12 - Boys",
+            "Badminton — U12 - Boys",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -614,9 +615,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #44: Badminton â€” U12 - Girls
+        // #44: Badminton — U12 - Girls
         seedEvent(
-            "Badminton â€” U12 - Girls",
+            "Badminton — U12 - Girls",
             "Badminton",
             null,
             sunil,
@@ -630,9 +631,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 1),
             true, true, true, false, false
         );
-        // #45: Badminton â€” Mens
+        // #45: Badminton — Mens
         seedEvent(
-            "Badminton â€” Mens",
+            "Badminton — Mens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -646,9 +647,9 @@ public class SportsEventSeeder {
             LocalDate.of(1987, 1, 1),
             true, true, true, false, false
         );
-        // #46: Badminton â€” Senior Mens
+        // #46: Badminton — Senior Mens
         seedEvent(
-            "Badminton â€” Senior Mens",
+            "Badminton — Senior Mens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -662,9 +663,9 @@ public class SportsEventSeeder {
             LocalDate.of(1976, 1, 1),
             true, true, true, false, false
         );
-        // #47: Badminton â€” Senior Womens
+        // #47: Badminton — Senior Womens
         seedEvent(
-            "Badminton â€” Senior Womens",
+            "Badminton — Senior Womens",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -678,9 +679,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, false
         );
-        // #48: Table Tennis â€” U12 - Boys
+        // #48: Table Tennis — U12 - Boys
         seedEvent(
-            "Table Tennis â€” U12 - Boys",
+            "Table Tennis — U12 - Boys",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -694,9 +695,9 @@ public class SportsEventSeeder {
             LocalDate.of(2015, 1, 25),
             true, true, true, false, false
         );
-        // #49: Table Tennis â€” U19 - Boys
+        // #49: Table Tennis — U19 - Boys
         seedEvent(
-            "Table Tennis â€” U19 - Boys",
+            "Table Tennis — U19 - Boys",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -710,9 +711,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 25),
             true, true, true, false, false
         );
-        // #50: Chess â€” Mens
+        // #50: Chess — Mens
         seedEvent(
-            "Chess â€” Mens",
+            "Chess — Mens",
             "Chess",
             venueSeeder.getVenueByName("Function Hall"),
             sunil,
@@ -726,9 +727,9 @@ public class SportsEventSeeder {
             LocalDate.of(1946, 1, 1),
             true, true, true, false, false
         );
-        // #51: Cricket (Tennis Ball) â€” U18 - Boys
+        // #51: Cricket (Tennis Ball) — U18 - Boys
         seedEvent(
-            "Cricket (Tennis Ball) â€” U18 - Boys",
+            "Cricket (Tennis Ball) — U18 - Boys",
             "Cricket (Tennis Ball)",
             null,
             sunil,
@@ -742,9 +743,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 1),
             true, true, true, false, false
         );
-        // #52: Cricket (Tennis Ball) â€” Mens
+        // #52: Cricket (Tennis Ball) — Mens
         seedEvent(
-            "Cricket (Tennis Ball) â€” Mens",
+            "Cricket (Tennis Ball) — Mens",
             "Cricket (Tennis Ball)",
             null,
             sunil,
@@ -758,9 +759,9 @@ public class SportsEventSeeder {
             LocalDate.of(1966, 1, 1),
             true, true, true, false, true
         );
-        // #53: Basketball â€” Kids
+        // #53: Basketball — Kids
         seedEvent(
-            "Basketball â€” Kids",
+            "Basketball — Kids",
             "Basketball",
             null,
             sunil,
@@ -774,9 +775,9 @@ public class SportsEventSeeder {
             LocalDate.of(2008, 1, 1),
             true, true, true, false, false
         );
-        // #54: Skating â€” Under 18
+        // #54: Skating — Under 18
         seedEvent(
-            "Skating â€” Under 18",
+            "Skating — Under 18",
             "Skating",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,

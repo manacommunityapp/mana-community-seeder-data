@@ -2,14 +2,14 @@ spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:postgres}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:mana@community@8008}
+    password: ${DB_PASSWORD:postgres}
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: ${DDL_AUTO:none}
+    show-sql: false
 
 app:
-  insert-sample-data: true
-  insert-sports-sample-data: true
+  insert-sample-data: ${INSERT_SAMPLE_DATA:false}
+  insert-sports-sample-data: ${INSERT_SPORTS_SAMPLE_DATA:false}
   seed:
-    ignore-registration-guard: ${IGNORE_REGISTRATION_GUARD:true}
+    ignore-registration-guard: ${IGNORE_REGISTRATION_GUARD:false}

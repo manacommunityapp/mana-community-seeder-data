@@ -36,7 +36,7 @@ import java.util.List;
  * SportsAuctionSeeder — Seeds tournament auction setups, categories, dispute committees, teams, and queues auction players.
  * Checks if test auction data already exists; if found, cleans and recreates it fresh.
  */
-@Profile({"local", "test"})
+@Profile({"local", "test", "test-seed"})
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -62,8 +62,9 @@ public class SportsAuctionSeeder {
 
     @Transactional
     public void seed() {
-        if (environment == null || !java.util.Arrays.asList(environment.getActiveProfiles()).contains("local")) {
-            log.warn("Safety guard: SportsAuctionSeeder cannot run outside 'local' profile. Aborting.");
+        java.util.List<String> profiles = environment != null ? java.util.Arrays.asList(environment.getActiveProfiles()) : java.util.List.of();
+        if (profiles.contains("prod") || (!profiles.contains("local") && !profiles.contains("test-seed"))) {
+            log.warn("Safety guard: SportsAuctionSeeder cannot run outside 'local' or 'test-seed' profiles. Aborting.");
             return;
         }
 
