@@ -22,4 +22,7 @@
 \i src/main/resources/db/scenarios/11_personal_finance.sql
 \i src/main/resources/db/scenarios/12_finops_forensics_recovery_localization.sql
 
-\echo '>>> All reference data and domain scenarios loaded successfully!'
+\echo '>>> Synchronizing sequences across all 8 schemas...'
+\i src/main/resources/db/sync_sequences.sql
+
+\echo '>>> All reference data, domain scenarios, and sequences synced successfully!'

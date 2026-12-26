@@ -73,7 +73,7 @@ public class SportsEventSeeder {
 
         // #2: Badminton — U12 - Boys
         seedEvent(
-            "Badminton — U12 - Boys",
+            "Badminton — U12 - Boys - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -105,7 +105,7 @@ public class SportsEventSeeder {
         );
         // #6: Badminton — Mens
         seedEvent(
-            "Badminton — Mens",
+            "Badminton — Mens - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -121,7 +121,7 @@ public class SportsEventSeeder {
         );
         // #7: Badminton — Womens
         seedEvent(
-            "Badminton — Womens",
+            "Badminton — Womens - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -137,7 +137,7 @@ public class SportsEventSeeder {
         );
         // #8: Badminton — Senior Mens
         seedEvent(
-            "Badminton — Senior Mens",
+            "Badminton — Senior Mens - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -153,7 +153,7 @@ public class SportsEventSeeder {
         );
         // #9: Badminton — Senior Womens
         seedEvent(
-            "Badminton — Senior Womens",
+            "Badminton — Senior Womens - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -169,7 +169,7 @@ public class SportsEventSeeder {
         );
         // #12: Badminton — U19 - Boys
         seedEvent(
-            "Badminton — U19 - Boys",
+            "Badminton — U19 - Boys - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -201,7 +201,7 @@ public class SportsEventSeeder {
         );
         // #15: Badminton — Womens
         seedEvent(
-            "Badminton — Womens",
+            "Badminton — Womens - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -233,7 +233,7 @@ public class SportsEventSeeder {
         );
         // #18: Table Tennis — U19 - Boys
         seedEvent(
-            "Table Tennis — U19 - Boys",
+            "Table Tennis — U19 - Boys - Singles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -249,7 +249,7 @@ public class SportsEventSeeder {
         );
         // #19: Table Tennis — U19 - Girls
         seedEvent(
-            "Table Tennis — U19 - Girls",
+            "Table Tennis — U19 - Girls - Singles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -265,7 +265,7 @@ public class SportsEventSeeder {
         );
         // #20: Table Tennis — Mens
         seedEvent(
-            "Table Tennis — Mens",
+            "Table Tennis — Mens - Singles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -281,7 +281,7 @@ public class SportsEventSeeder {
         );
         // #21: Table Tennis — Womens
         seedEvent(
-            "Table Tennis — Womens",
+            "Table Tennis — Womens - Singles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -297,7 +297,7 @@ public class SportsEventSeeder {
         );
         // #22: Table Tennis — U12 - Boys
         seedEvent(
-            "Table Tennis — U12 - Boys",
+            "Table Tennis — U12 - Boys - Doubles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -329,7 +329,7 @@ public class SportsEventSeeder {
         );
         // #25: Table Tennis — U19 - Girls
         seedEvent(
-            "Table Tennis — U19 - Girls",
+            "Table Tennis — U19 - Girls - Doubles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -345,7 +345,7 @@ public class SportsEventSeeder {
         );
         // #26: Table Tennis — Mens
         seedEvent(
-            "Table Tennis — Mens",
+            "Table Tennis — Mens - Doubles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -361,7 +361,7 @@ public class SportsEventSeeder {
         );
         // #27: Table Tennis — Womens
         seedEvent(
-            "Table Tennis — Womens",
+            "Table Tennis — Womens - Doubles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -425,7 +425,7 @@ public class SportsEventSeeder {
         );
         // #32: Carrom — U15 - Boys
         seedEvent(
-            "Carrom — U15 - Boys",
+            "Carrom — U15 - Boys - Singles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -441,7 +441,7 @@ public class SportsEventSeeder {
         );
         // #33: Carrom — U15 - Girls
         seedEvent(
-            "Carrom — U15 - Girls",
+            "Carrom — U15 - Girls - Singles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -457,7 +457,7 @@ public class SportsEventSeeder {
         );
         // #34: Carrom — Mens
         seedEvent(
-            "Carrom — Mens",
+            "Carrom — Mens - Singles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -473,7 +473,7 @@ public class SportsEventSeeder {
         );
         // #35: Carrom — Womens
         seedEvent(
-            "Carrom — Womens",
+            "Carrom — Womens - Singles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -489,7 +489,7 @@ public class SportsEventSeeder {
         );
         // #36: Carrom — U15 - Boys
         seedEvent(
-            "Carrom — U15 - Boys",
+            "Carrom — U15 - Boys - Doubles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -505,7 +505,7 @@ public class SportsEventSeeder {
         );
         // #37: Carrom — U15 - Girls
         seedEvent(
-            "Carrom — U15 - Girls",
+            "Carrom — U15 - Girls - Doubles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -521,7 +521,7 @@ public class SportsEventSeeder {
         );
         // #38: Carrom — Mens
         seedEvent(
-            "Carrom — Mens",
+            "Carrom — Mens - Doubles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -537,7 +537,7 @@ public class SportsEventSeeder {
         );
         // #39: Carrom — Womens
         seedEvent(
-            "Carrom — Womens",
+            "Carrom — Womens - Doubles",
             "Carrom",
             venueSeeder.getVenueByName("Games Room"),
             sunil,
@@ -569,7 +569,7 @@ public class SportsEventSeeder {
         );
         // #41: Badminton — U19 - Boys
         seedEvent(
-            "Badminton — U19 - Boys",
+            "Badminton — U19 - Boys - Singles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -601,7 +601,7 @@ public class SportsEventSeeder {
         );
         // #43: Badminton — U12 - Boys
         seedEvent(
-            "Badminton — U12 - Boys",
+            "Badminton — U12 - Boys - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -633,7 +633,7 @@ public class SportsEventSeeder {
         );
         // #45: Badminton — Mens
         seedEvent(
-            "Badminton — Mens",
+            "Badminton — Mens - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -649,7 +649,7 @@ public class SportsEventSeeder {
         );
         // #46: Badminton — Senior Mens
         seedEvent(
-            "Badminton — Senior Mens",
+            "Badminton — Senior Mens - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -665,7 +665,7 @@ public class SportsEventSeeder {
         );
         // #47: Badminton — Senior Womens
         seedEvent(
-            "Badminton — Senior Womens",
+            "Badminton — Senior Womens - Doubles",
             "Badminton",
             venueSeeder.getVenueByName("LE Badminton Court"),
             sunil,
@@ -681,7 +681,7 @@ public class SportsEventSeeder {
         );
         // #48: Table Tennis — U12 - Boys
         seedEvent(
-            "Table Tennis — U12 - Boys",
+            "Table Tennis — U12 - Boys - Singles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,
@@ -697,7 +697,7 @@ public class SportsEventSeeder {
         );
         // #49: Table Tennis — U19 - Boys
         seedEvent(
-            "Table Tennis — U19 - Boys",
+            "Table Tennis — U19 - Boys - Doubles",
             "Table Tennis",
             venueSeeder.getVenueByName("LE Table Tennis - 01"),
             sunil,

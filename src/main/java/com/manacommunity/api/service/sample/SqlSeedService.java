@@ -27,6 +27,7 @@ public class SqlSeedService {
 
     private static final String REFERENCE_SCRIPT = "db/reference/01_reference_data.sql";
     private static final String SCENARIOS_PATTERN = "classpath:db/scenarios/*.sql";
+    private static final String SYNC_SEQUENCES_SCRIPT = "db/sync_sequences.sql";
 
     private final JdbcTemplate jdbcTemplate;
     private final org.springframework.core.env.Environment environment;
@@ -41,6 +42,7 @@ public class SqlSeedService {
         }
         try {
             executeSqlResource(new ClassPathResource(REFERENCE_SCRIPT));
+            syncSequencesSafely();
             return Map.of("status", "SUCCESS", "script", REFERENCE_SCRIPT);
         } catch (Exception e) {
             log.error("Failed to execute reference SQL script {}", REFERENCE_SCRIPT, e);
@@ -61,6 +63,7 @@ public class SqlSeedService {
                 executeSqlResource(resource);
                 executed.add(resource.getFilename());
             }
+            syncSequencesSafely();
             return Map.of("status", "SUCCESS", "count", executed.size(), "scripts", executed);
         } catch (Exception e) {
             log.error("Failed while executing scenario scripts (completed={})", executed, e);
@@ -83,6 +86,7 @@ public class SqlSeedService {
         }
         try {
             executeSqlResource(resource);
+            syncSequencesSafely();
             return Map.of("status", "SUCCESS", "script", fileName);
         } catch (Exception e) {
             log.error("Failed to execute scenario script {}", fileName, e);
@@ -100,5 +104,17 @@ public class SqlSeedService {
         log.info("Executing SQL seed resource: {}", resource.getFilename());
         jdbcTemplate.execute(sql);
         log.info("✓ Executed SQL seed resource: {}", resource.getFilename());
+    }
+
+    private void syncSequencesSafely() {
+        ClassPathResource syncScript = new ClassPathResource(SYNC_SEQUENCES_SCRIPT);
+        if (!syncScript.exists()) {
+            return;
+        }
+        try {
+            executeSqlResource(syncScript);
+        } catch (Exception e) {
+            log.warn("Could not synchronize sequences after SQL seed: {}", e.getMessage());
+        }
     }
 }
